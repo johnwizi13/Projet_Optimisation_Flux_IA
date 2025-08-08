@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Carte de prix</title>
+  <style>
+    .card {
+      width: 300px;
+      margin: 20px auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: left;
+      font-family: sans-serif;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card-price {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 15px;
+    }
+
+    .card-features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 15px;
+    }
+
+    .card-features li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .card-button {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .card-button:hover {
+      background: darkblue;
+    }
+  </style>
+</head>
+<body>
+
+<div id="cards-container"></div>
+
+<script>
+  function Card({ title, price, features, buttonText }) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h2 class="card-title">${title}</h2>
+      <p class="card-price">${price}</p>
+      <ul class="card-features">
+        ${features.map(f => `<li>${f}</li>`).join("")}
+      </ul>
+      <button class="card-button">${buttonText}</button>
+    `;
+
+    return card;
+  }
+
+  // Exemple d'utilisation
+  const cardsContainer = document.getElementById("cards-container");
+  const data = {
+    title: "Forfait de base",
+    price: "9,99 $/mois",
+    features: [
+      "1 Go de stockage",
+      "Assistance de base",
+      "Toutes les fonctionnalités principales"
+    ],
+    buttonText: "Démarrer l'essai"
+  };
+
+  cardsContainer.appendChild(Card(data));
+</script>
+
+</body>
+</html>
